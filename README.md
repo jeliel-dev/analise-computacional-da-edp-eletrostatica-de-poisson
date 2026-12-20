@@ -1,56 +1,62 @@
-# Análise Computacional da Equação de Poisson Aplicada à Eletrostática
+# Equação de Poisson aplicada ao potencial eletrostático
 
-## 1. Introdução e formulação do problema
+## Introdução e formulação do problema
 
-A Equação de Poisson é uma equação diferencial parcial (EDP) elíptica de segunda ordem que, na eletrostática, relaciona a distribuição de carga elétrica ao potencial elétrico em uma determinada região do espaço.
+A Equação de Poisson é uma equação diferencial parcial (EDP) elíptica de segunda ordem que, na eletrostática, relaciona a distribuição de carga elétrica ao potencial elétrico em uma região do espaço. Neste trabalho, considera-se uma região retangular bidimensional, com densidade volumétrica de carga uniforme e permissividade elétrica constante.
 
-Neste trabalho, considera-se uma região retangular bidimensional, definida pelo domínio:
-
-```math
-\Omega=(0,L)\times(0,H)
-```
-
-O objetivo é determinar a distribuição do potencial elétrico no interior dessa região, considerando uma densidade volumétrica de carga elétrica uniforme e positiva.
-
-A Equação de Poisson, aplicada ao problema eletrostático, é expressa por:
+A EDP que descreve o problema é dada por:
 
 ```math
-\nabla^2 V(x,y)=-\frac{\rho_0}{\varepsilon}
+\nabla^2 V(x,y)=\frac{\partial^2 V}{\partial x^2}+\frac{\partial^2 V}{\partial y^2}=-\frac{\rho_0}{\varepsilon}
 ```
 
-Expandindo o operador Laplaciano em coordenadas cartesianas bidimensionais:
+Em que o lado esquerdo representa o Laplaciano do potencial elétrico e o lado direito representa o termo fonte associado à densidade de carga. Na ausência de cargas, a equação se reduz à Equação de Laplace, dada por $\nabla^2 V=0$.
+
+## Objetivo
+
+Determinar a distribuição do potencial eletrostático $V(x,y)$ no interior da região retangular por meio de duas abordagens: a solução analítica, utilizando separação de variáveis e séries de Fourier, e a solução numérica, utilizando diferenças finitas, com resolução direta do sistema linear e pelo método iterativo de Gauss-Seidel. Busca-se comparar os resultados, analisar a convergência com o refinamento da malha e determinar o valor máximo do potencial e sua localização.
+
+## Parâmetros físicos
+
+| Símbolo | Descrição física | Valor adotado |
+|:---:|:---|:---:|
+| $L$ | Comprimento da região na direção $x$ | $1,0$ m |
+| $H$ | Altura da região na direção $y$ | $0,6$ m |
+| $\rho_0$ | Densidade volumétrica de carga elétrica | $10^{-9}$ C/m³ |
+| $\varepsilon$ | Permissividade elétrica do vácuo | $8,854\times10^{-12}$ F/m |
+
+A densidade de carga representa a quantidade de carga elétrica por unidade de volume, enquanto a permissividade caracteriza a resposta elétrica do meio. A razão $\rho_0/\varepsilon$ determina a intensidade do termo fonte da equação.
+
+## Condições de contorno
+
+São impostas condições de contorno de Dirichlet homogêneas, ou seja, o potencial elétrico é nulo nas quatro bordas do retângulo:
 
 ```math
-\frac{\partial^2 V}{\partial x^2}+
-\frac{\partial^2 V}{\partial y^2}
-=-\frac{\rho_0}{\varepsilon}
+V(0,y)=0,\qquad V(L,y)=0
 ```
 
-Em que:
+```math
+V(x,0)=0,\qquad V(x,H)=0
+```
 
-- $V(x,y)$ representa o potencial elétrico na posição $(x,y)$;
-- $\rho_0$ representa a densidade volumétrica de carga elétrica;
-- $\varepsilon$ representa a permissividade elétrica do meio;
-- $L$ representa o comprimento do domínio;
-- $H$ representa a altura do domínio.
+Como a distribuição de carga é positiva e uniforme e as condições de contorno são simétricas, espera-se que o potencial seja positivo no interior da região e que seu máximo ocorra no centro geométrico:
 
-A solução da equação permite analisar o comportamento espacial do potencial elétrico e identificar sua distribuição no interior da região estudada.
+```math
+(x_{\max},y_{\max})=\left(\frac{L}{2},\frac{H}{2}\right)=(0,5;\,0,3)\text{ m}
+```
 
-## 2. Objetivos
+Essa previsão serve como referência para a análise das soluções obtidas.
 
-O principal objetivo deste projeto é implementar e comparar diferentes métodos de resolução da Equação de Poisson, avaliando suas características e resultados.
+## Parâmetros computacionais
 
-Os objetivos específicos são:
+A solução analítica por séries de Fourier é avaliada em uma malha de $100\times100$ pontos, considerando 50 índices ímpares em cada direção.
 
-- Obter uma solução analítica por meio do método de separação de variáveis e expansão em séries de Fourier;
-- Implementar o método das diferenças finitas para discretizar a equação diferencial parcial;
-- Resolver o sistema linear resultante por meio de um método direto;
-- Implementar o método iterativo de Gauss-Seidel;
-- Comparar as soluções obtidas pelos diferentes métodos;
-- Analisar a distribuição espacial do potencial elétrico e a localização de seu valor máximo.
+Na abordagem numérica, utiliza-se inicialmente uma malha de $5\times5$ pontos, posteriormente refinada para $40\times40$ pontos. O método de Gauss-Seidel utiliza tolerância de $10^{-6}$ para o erro relativo entre iterações sucessivas e limite máximo de 100.000 iterações.
 
-## 3. Parâmetros físicos do problema
+## Tecnologias utilizadas
 
-Para a modelagem do problema, foram adotados os seguintes parâmetros físicos:
+O projeto foi desenvolvido em Python, utilizando as seguintes bibliotecas:
 
-| Parâmetro |
+- **NumPy:** operações matriciais e cálculos numéricos.
+- **SymPy:** manipulação simbólica.
+- **Matplotlib:** geração de gráficos e visualização dos resultados.
