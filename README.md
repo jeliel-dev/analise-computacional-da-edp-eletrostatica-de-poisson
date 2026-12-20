@@ -68,26 +68,9 @@ Como a distribuição de carga é positiva e uniforme e as condições de contor
 $$
 (x_{\max},y_{\max})=
 \left(\frac{L}{2},\frac{H}{2}\right)
-=(0,5;\,0,3)\ \text{m}
 $$
 
-Essa previsão física serve como referência para a análise das soluções obtidas computacionalmente.
+Substituindo os valores adotados:
 
-## 5. Parâmetros computacionais
-
-A solução analítica por série de Fourier é avaliada em uma malha de \(100\times100\) pontos, considerando 50 índices ímpares em cada direção.
-
-Na abordagem numérica, utiliza-se inicialmente uma malha de \(5\times5\) pontos, posteriormente refinada para \(40\times40\) pontos.
-
-O método de Gauss-Seidel utiliza os seguintes parâmetros:
-
-| Parâmetro | Valor |
-|---|---:|
-| Malha inicial | \(5\times5\) |
-| Malha refinada | \(40\times40\) |
-| Malha da solução analítica | \(100\times100\) |
-| Índices ímpares por direção na série | 50 |
-| Tolerância | \(10^{-6}\) |
-| Número máximo de iterações | 100.000 |
-
----
+$$
+(x_{\max},y_{\max})=(0,5;\,0
