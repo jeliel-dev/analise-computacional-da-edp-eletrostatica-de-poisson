@@ -8,26 +8,26 @@ Neste trabalho, considera-se uma região retangular bidimensional, com densidade
 
 A EDP que descreve o problema é dada por:
 
-$$
+```math
 \nabla^2 V(x,y) =
 \frac{\partial^2 V}{\partial x^2}
 +
 \frac{\partial^2 V}{\partial y^2}
 =
 -\frac{\rho_0}{\varepsilon}
-$$
+```
 
 com:
 
-$$
+```math
 (x,y)\in\Omega=(0,L)\times(0,H)
-$$
+```
 
 O lado esquerdo representa o Laplaciano do potencial elétrico, enquanto o lado direito representa o termo fonte associado à densidade de carga. Na ausência de cargas, a EDP se reduz à Equação de Laplace:
 
-$$
+```math
 \nabla^2 V=0
-$$
+```
 
 ## 2. Objetivo
 
@@ -55,22 +55,19 @@ A densidade de carga representa a quantidade de carga elétrica por unidade de v
 
 São impostas condições de contorno de Dirichlet homogêneas, ou seja, o potencial elétrico é nulo nas quatro bordas do retângulo, correspondendo a fronteiras mantidas no potencial de referência de zero volt:
 
-$$
+```math
 V(0,y)=0,\qquad V(L,y)=0
-$$
+```
 
-$$
+```math
 V(x,0)=0,\qquad V(x,H)=0
-$$
+```
 
 Como a distribuição de carga é positiva e uniforme e as condições de contorno são simétricas, espera-se que o potencial seja positivo no interior da região e que seu máximo ocorra no centro geométrico:
 
-$$
+```math
 (x_{\max},y_{\max})=
 \left(\frac{L}{2},\frac{H}{2}\right)
-$$
+```
 
-Substituindo os valores adotados:
-
-$$
-(x_{\max},y_{\max})=(0,5;\,0
+Substituindo
