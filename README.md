@@ -76,10 +76,11 @@ Substituindo as dimensões adotadas:
 
 ```math
 (x_{\max},y_{\max})=(0,5;\,0,3)\ \text{m}
-
+```
 Essa posição serve como referência para avaliar os resultados obtidos numericamente.
 V(0,y)&=0, & V(L,y)&=0,\\
 V
+```
 ```
 
 Essa posição serve como referência para avaliar os resultados obtidos numericamente.
