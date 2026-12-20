@@ -2,11 +2,11 @@
 
 ## 1. Introdução e formulação do problema
 
-A Equação de Poisson é uma equação diferencial parcial (EDP) elíptica de segunda ordem que, na eletrostática, relaciona a distribuição de carga elétrica ao potencial elétrico em uma região do espaço.
+A Equação de Poisson é uma equação diferencial parcial (EDP) elíptica de segunda ordem que, na eletrostática, relaciona a distribuição espacial de cargas elétricas ao potencial elétrico em uma determinada região.
 
-Neste trabalho, considera-se uma região retangular bidimensional, com densidade volumétrica de carga uniforme e permissividade elétrica constante.
+Neste trabalho, considera-se um domínio retangular bidimensional, com densidade volumétrica de carga uniforme e permissividade elétrica constante. O problema consiste em determinar a distribuição do potencial eletrostático no interior desse domínio.
 
-A EDP que descreve o problema é dada por:
+A equação governante é dada por:
 
 ```math
 \nabla^2 V(x,y) =
@@ -17,13 +17,15 @@ A EDP que descreve o problema é dada por:
 -\frac{\rho_0}{\varepsilon}
 ```
 
-com:
+em que:
 
 ```math
 (x,y)\in\Omega=(0,L)\times(0,H)
 ```
 
-O lado esquerdo representa o Laplaciano do potencial elétrico, enquanto o lado direito representa o termo fonte associado à densidade de carga. Na ausência de cargas, a EDP se reduz à Equação de Laplace:
+O operador Laplaciano representa a variação espacial do potencial elétrico, enquanto o termo fonte está associado à densidade volumétrica de carga e à permissividade do meio.
+
+Na ausência de cargas elétricas, a Equação de Poisson reduz-se à Equação de Laplace:
 
 ```math
 \nabla^2 V=0
@@ -31,12 +33,9 @@ O lado esquerdo representa o Laplaciano do potencial elétrico, enquanto o lado 
 
 ## 2. Objetivo
 
-Determinar a distribuição do potencial eletrostático \(V(x,y)\) no interior da região retangular por meio de duas abordagens:
+Determinar a distribuição do potencial eletrostático $V(x,y)$ no interior de uma região retangular por meio de uma solução analítica, utilizando separação de variáveis e séries de Fourier, e de soluções numéricas, utilizando diferenças finitas com resolução direta do sistema linear e o método iterativo de Gauss-Seidel.
 
-- **Solução analítica:** utilizando separação de variáveis e séries de Fourier.
-- **Solução numérica:** utilizando diferenças finitas, com resolução direta do sistema linear e pelo método iterativo de Gauss-Seidel.
-
-Busca-se comparar os resultados, analisar a convergência com o refinamento da malha e determinar o valor máximo do potencial e sua localização, mantendo os mesmos parâmetros físicos e condições de contorno em ambas as abordagens.
+Os resultados são utilizados para comparar as abordagens, analisar a convergência das soluções com o refinamento da malha e determinar o valor máximo do potencial e sua localização.
 
 ## 3. Parâmetros físicos
 
@@ -47,27 +46,17 @@ Busca-se comparar os resultados, analisar a convergência com o refinamento da m
 | $\rho_0$ | Densidade volumétrica de carga elétrica positiva e uniforme | $10^{-9}$ | C/m³ |
 | $\varepsilon$ | Permissividade elétrica do meio, adotada como a do vácuo ($\varepsilon_0$) | $8,854\times10^{-12}$ | F/m |
 | $V(x,y)$ | Potencial eletrostático em cada ponto da região | A determinar | V |
-| $(x,y)$ | Coordenadas espaciais da região retangular | $0\leq x\leq L$; $0\leq y\leq H$ | m |
+| $(x,y)$ | Coordenadas espaciais do domínio retangular | $0\leq x\leq L$; $0\leq y\leq H$ | m |
 
-A densidade de carga representa a quantidade de carga elétrica por unidade de volume, enquanto a permissividade caracteriza a resposta elétrica do meio. A razão $\rho_0/\varepsilon$ determina a intensidade do termo fonte da EDP.
+A razão $\rho_0/\varepsilon$ determina a intensidade do termo fonte da EDP e influencia diretamente a distribuição do potencial eletrostático.
 
 ## 4. Condições de contorno
 
-São impostas condições de contorno de Dirichlet homogêneas, ou seja, o potencial elétrico é nulo nas quatro bordas do retângulo, correspondendo a fronteiras mantidas no potencial de referência de zero volt:
+São impostas condições de contorno de Dirichlet homogêneas, estabelecendo potencial elétrico nulo nas quatro bordas do domínio. Dessa forma, todas as fronteiras são mantidas no potencial de referência de zero volt.
+
+Matematicamente:
 
 ```math
-V(0,y)=0,\qquad V(L,y)=0
-```
-
-```math
-V(x,0)=0,\qquad V(x,H)=0
-```
-
-Como a distribuição de carga é positiva e uniforme e as condições de contorno são simétricas, espera-se que o potencial seja positivo no interior da região e que seu máximo ocorra no centro geométrico:
-
-```math
-(x_{\max},y_{\max})=
-\left(\frac{L}{2},\frac{H}{2}\right)
-```
-
-Substituindo
+\begin{aligned}
+V(0,y)&=0, & V(L,y)&=0,\\
+V
