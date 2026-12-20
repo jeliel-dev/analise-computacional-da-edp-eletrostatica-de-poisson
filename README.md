@@ -1,29 +1,56 @@
-## 4. Condições de contorno
+# Análise Computacional da Equação de Poisson Aplicada à Eletrostática
 
-São impostas condições de contorno de Dirichlet homogêneas, estabelecendo potencial elétrico nulo nas quatro bordas do domínio. Dessa forma, todas as fronteiras são mantidas no potencial de referência de zero volt.
+## 1. Introdução e formulação do problema
 
-Matematicamente, as condições são representadas por:
+A Equação de Poisson é uma equação diferencial parcial (EDP) elíptica de segunda ordem que, na eletrostática, relaciona a distribuição de carga elétrica ao potencial elétrico em uma determinada região do espaço.
 
-```math
-V(0,y)=0,\qquad V(L,y)=0
-```
+Neste trabalho, considera-se uma região retangular bidimensional, definida pelo domínio:
 
 ```math
-V(x,0)=0,\qquad V(x,H)=0
+\Omega=(0,L)\times(0,H)
 ```
 
-Considerando a distribuição uniforme e positiva de carga elétrica, juntamente com as condições de contorno simétricas, espera-se um potencial positivo no interior do domínio, com valor máximo no centro geométrico da região.
+O objetivo é determinar a distribuição do potencial elétrico no interior dessa região, considerando uma densidade volumétrica de carga elétrica uniforme e positiva.
 
-A localização esperada do máximo é dada por:
+A Equação de Poisson, aplicada ao problema eletrostático, é expressa por:
 
 ```math
-(x_{\max},y_{\max})=\left(\frac{L}{2},\frac{H}{2}\right)
+\nabla^2 V(x,y)=-\frac{\rho_0}{\varepsilon}
 ```
 
-Substituindo as dimensões adotadas, obtém-se:
+Expandindo o operador Laplaciano em coordenadas cartesianas bidimensionais:
 
 ```math
-(x_{\max},y_{\max})=(0{,}5;\,0{,}3)\ \text{m}
+\frac{\partial^2 V}{\partial x^2}+
+\frac{\partial^2 V}{\partial y^2}
+=-\frac{\rho_0}{\varepsilon}
 ```
 
-Essa posição serve como referência para avaliar os resultados obtidos numericamente.
+Em que:
+
+- $V(x,y)$ representa o potencial elétrico na posição $(x,y)$;
+- $\rho_0$ representa a densidade volumétrica de carga elétrica;
+- $\varepsilon$ representa a permissividade elétrica do meio;
+- $L$ representa o comprimento do domínio;
+- $H$ representa a altura do domínio.
+
+A solução da equação permite analisar o comportamento espacial do potencial elétrico e identificar sua distribuição no interior da região estudada.
+
+## 2. Objetivos
+
+O principal objetivo deste projeto é implementar e comparar diferentes métodos de resolução da Equação de Poisson, avaliando suas características e resultados.
+
+Os objetivos específicos são:
+
+- Obter uma solução analítica por meio do método de separação de variáveis e expansão em séries de Fourier;
+- Implementar o método das diferenças finitas para discretizar a equação diferencial parcial;
+- Resolver o sistema linear resultante por meio de um método direto;
+- Implementar o método iterativo de Gauss-Seidel;
+- Comparar as soluções obtidas pelos diferentes métodos;
+- Analisar a distribuição espacial do potencial elétrico e a localização de seu valor máximo.
+
+## 3. Parâmetros físicos do problema
+
+Para a modelagem do problema, foram adotados os seguintes parâmetros físicos:
+
+| Parâmetro |
