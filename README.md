@@ -79,5 +79,8 @@ Substituindo as dimensões adotadas:
 ```
 
 Essa posição serve como referência para avaliar os resultados obtidos numericamente.
+```
+
+Essa posição serve como referência para avaliar os resultados obtidos numericamente.
 V(0,y)&=0, & V(L,y)&=0,\\
 V
