@@ -42,14 +42,14 @@ Busca-se comparar os resultados, analisar a convergência com o refinamento da m
 
 | Símbolo | Descrição física | Valor adotado | Unidade |
 |:---:|---|:---:|:---:|
-| \(L\) | Comprimento da região na direção \(x\) | 1,0 | m |
-| \(H\) | Altura da região na direção \(y\) | 0,6 | m |
-| \(\rho_0\) | Densidade volumétrica de carga elétrica positiva e uniforme | \(10^{-9}\) | C/m³ |
-| \(\varepsilon\) | Permissividade elétrica do meio, adotada como a do vácuo (\(\varepsilon_0\)) | \(8,854\times10^{-12}\) | F/m |
-| \(V(x,y)\) | Potencial eletrostático em cada ponto da região | A determinar | V |
-| \(x,y\) | Coordenadas espaciais da região retangular | \(0\leq x\leq L\); \(0\leq y\leq H\) | m |
+| $L$ | Comprimento da região na direção $x$ | 1,0 | m |
+| $H$ | Altura da região na direção $y$ | 0,6 | m |
+| $\rho_0$ | Densidade volumétrica de carga elétrica positiva e uniforme | $10^{-9}$ | C/m³ |
+| $\varepsilon$ | Permissividade elétrica do meio, adotada como a do vácuo ($\varepsilon_0$) | $8,854\times10^{-12}$ | F/m |
+| $V(x,y)$ | Potencial eletrostático em cada ponto da região | A determinar | V |
+| $(x,y)$ | Coordenadas espaciais da região retangular | $0\leq x\leq L$; $0\leq y\leq H$ | m |
 
-A densidade de carga representa a quantidade de carga elétrica por unidade de volume, enquanto a permissividade caracteriza a resposta elétrica do meio. A razão \(\rho_0/\varepsilon\) determina a intensidade do termo fonte da EDP.
+A densidade de carga representa a quantidade de carga elétrica por unidade de volume, enquanto a permissividade caracteriza a resposta elétrica do meio. A razão $\rho_0/\varepsilon$ determina a intensidade do termo fonte da EDP.
 
 ## 4. Condições de contorno
 
